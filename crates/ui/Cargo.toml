@@ -1,0 +1,47 @@
+[package]
+name = "nautilus-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Binance-quality Terminal UI for the Nautilus trading engine"
+categories.workspace = true
+keywords.workspace = true
+documentation.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ratatui = { version = "0.29.0", features = ["all-widgets"] }
+crossterm = { version = "0.28.1", features = ["event-stream"] }
+tokio = { version = "1.52.2", default-features = false, features = [
+  "rt-multi-thread",
+  "macros",
+  "time",
+  "sync",
+] }
+anyhow = { workspace = true }
+chrono = { version = "0.4.44", default-features = false, features = [
+  "std",
+  "clock",
+] }
+rand = { version = "0.8.5", default-features = false, features = [
+  "std",
+  "std_rng",
+] }
+serde = { version = "1.0.228", default-features = false, features = [
+  "derive",
+  "std",
+] }
+serde_json = { version = "1.0.149", default-features = false, features = [
+  "std",
+] }
+
+[[bin]]
+name = "nautilus-ui"
+path = "src/main.rs"
+doc = false
